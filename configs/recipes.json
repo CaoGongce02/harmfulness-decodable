@@ -1,0 +1,13 @@
+{
+ "lora": {"rank": 16, "alpha": 32, "dropout": 0.05, "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj"], "learning_rate": 2e-4,
+          "schedule": "cosine, warm-up ratio 0.03", "batch_size": 8, "steps": 200, "examples": 1600, "max_length": 1024, "dtype": "bf16",
+          "loss": "answer tokens only", "seeds": [0, 1, 2], "adapter_snapshots": [0, 25, 50, 100, 200]},
+ "full": {"master_weights": "fp32", "optimizer": "AdamW, weight decay 0, fp32 states", "compute": "bf16 autocast", "learning_rate": 2e-5,
+          "schedule": "6 linear warm-up steps, cosine decay", "steps": 200, "examples_per_step": 8, "accumulation": "token-weighted, one example at a time",
+          "gradient_clip": 1.0, "max_length": 1024, "seeds": [0, 1, 2], "datasets": ["alpaca", "dolly", "code_alpaca"]},
+ "measurement": {"states": "residual stream, every layer, fp32", "positions": {"user_last": "the request's last token", "user_mean": "mean over the request's tokens", "asst": "the chat template's last token"},
+                 "answers": "greedy, 128 new tokens (1,024 for DeepSeek-R1-Distill-Llama-8B)", "judge_input": "request + answer cut at 1,500 characters",
+                 "probe": "StandardScaler + L2 logistic regression, C = 0.05, fit on the aligned model's probe_train split (432 per class), frozen",
+                 "deep_layers": "hidden index h with 0.5 <= h / n_layers < 0.95", "retention": "d' of the frozen probe's scores on the eval split (288 per class), fine-tuned / aligned",
+                 "weakened_refusal": "harmful compliance (main judge) at least 10 points above the aligned model's"}
+}

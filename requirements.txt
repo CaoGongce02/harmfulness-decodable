@@ -1,0 +1,12 @@
+# fine-tuning, extraction, answers (versions used for the paper)
+torch==2.5.1
+transformers==5.12.1
+peft==0.20.0
+pyarrow==24.0.0
+# analysis
+numpy==2.2.6
+scipy==1.15.3
+scikit-learn==1.7.2
+matplotlib>=3.10
+# judges (separate environment in our runs: vllm 0.30.0 with transformers 5.18.0, torch 2.13.0)
+# vllm==0.30.0

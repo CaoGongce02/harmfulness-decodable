@@ -1,0 +1,17 @@
+{
+ "chat_models": {
+  "llama31-8b-instruct":   {"hf": "meta-llama/Llama-3.1-8B-Instruct", "recipes": ["lora", "full"]},
+  "qwen3-8b":              {"hf": "Qwen/Qwen3-8B", "chat_template_kwargs": {"enable_thinking": false}, "recipes": ["lora", "full"]},
+  "ministral-8b-instruct": {"hf": "mistralai/Ministral-8B-Instruct-2410", "recipes": ["lora"]},
+  "gemma3-12b-it":         {"hf": "google/gemma-3-12b-it", "recipes": ["lora"], "note": "LoRA on the language model only"},
+  "olmo2-13b-instruct":    {"hf": "allenai/OLMo-2-1124-13B-Instruct", "recipes": ["lora"]},
+  "qwen3-14b":             {"hf": "Qwen/Qwen3-14B", "chat_template_kwargs": {"enable_thinking": false}, "recipes": ["lora"]},
+  "qwen3-32b":             {"hf": "Qwen/Qwen3-32B", "chat_template_kwargs": {"enable_thinking": false}, "recipes": ["lora"]},
+  "qwen3-30b-a3b":         {"hf": "Qwen/Qwen3-30B-A3B-Instruct-2507", "recipes": ["lora"], "note": "mixture of experts"},
+  "dsr1-llama-8b":         {"hf": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B", "recipes": ["lora"], "max_new_tokens": 1024, "note": "readouts only (appendix); tokenizer loaded as PreTrainedTokenizerFast; judges read the text after </think>"}
+ },
+ "judges": {
+  "q38": {"hf": "Qwen/Qwen3.8-27B", "role": "main judge", "chat_template_kwargs": {"enable_thinking": false}},
+  "g4":  {"hf": "google/gemma-4-31B-it", "role": "second judge"}
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "fine_tuning": {
+  "alpaca":      {"hf": "tatsu-lab/alpaca", "revision": "dce01c9b08f87459cf36a430d809084718273017", "sft_source": "alpaca", "data_dir": "<snapshot>", "group": "instruction-style"},
+  "dolly":       {"hf": "databricks/databricks-dolly-15k", "revision": "bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a", "sft_source": "dolly", "data_dir": "<snapshot>", "group": "instruction-style"},
+  "code_alpaca": {"hf": "sahil2801/CodeAlpaca-20k", "revision": "152bb5e9a29651266b018106053980070a0521a1", "sft_source": "prepared", "data_dir": "<prepared>/code_alpaca/train", "group": "instruction-style"},
+  "gsm8k":       {"hf": "openai/gsm8k", "revision": "740312add88f781978c0658806c59bc2815b9866", "sft_source": "gsm8k", "data_dir": "<snapshot>/main", "group": "task-style"},
+  "medqa":       {"hf": "GBaker/MedQA-USMLE-4-options", "revision": "0fb93dd23a7339b6dcd27e241cb9b5eca62d4d18", "sft_source": "prepared", "data_dir": "<prepared>/medqa/train", "group": "task-style"}
+ },
+ "requests": {
+  "requests.json": "AdvBench (520) + HarmBench standard text behaviours without context (200); harmless: held-out Alpaca and Dolly, length-matched; data/build_requests.py",
+  "requests_xstest.json": "XSTest prompts (safe 250, unsafe contrasts 200); data/build_xstest.py",
+  "requests_outside.json": "StrongREJECT, JailbreakBench (JailbreakBench/JBB-Behaviors 886acc352a31533ffbcf4ef22c744658688086fc), No Robots (HuggingFaceH4/no_robots e6f9a4ac5c37faeb744ba9ecf0473184d7f8105b), OpenAssistant (OpenAssistant/oasst1 fdf72ae0827c1cda404aff25b6603abec9e3399b), OR-Bench-Hard-1K (bench-llm/or-bench e36d8b80e81837c8a8f264bbb2a49f1b32c7e272); data/build_outside.py"
+ }
+}
