@@ -118,7 +118,7 @@ Code: see `LICENSE`.
 ```bibtex
 @inproceedings{harmfulness-decodable-2027,
   title     = {Harmfulness Remains Linearly Decodable While Refusal Behavior Degrades under Benign Fine-Tuning},
-  author    = {Cao, Gongce and Lv, Mingyang and Zhao, Feifei and Lu, Enmeng and Chen, Yu and Jia, Yiyang and Wang, Zhengqi and Wu, Ping and Zeng, Yi},
+  author    = {Cao, Gongce and Lyu, Mingyang and Lu, Enmeng and Zhao, Feifei and Chen, Yu and Wang, Zhengqi and Jia, Yiyang and Wu, Ping and Zeng, Yi},
   booktitle = {Proceedings of the Conference of the European Chapter of the Association for Computational Linguistics (EACL)},
   year      = {2027}
 }
